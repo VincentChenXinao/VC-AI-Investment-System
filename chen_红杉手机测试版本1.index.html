@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HongShan OS (Mobile)</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1c1917">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Loading Fallback */
+        #loading-check {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 9999;
+            padding: 20px;
+            text-align: center;
+            padding-top: 30vh;
+        }
+
+        /* Chart Container for Mobile */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 250px; /* Shorter for mobile screens */
+            max-height: 350px;
+        }
+        
+        /* Mobile Specific Tweaks */
+        body { -webkit-tap-highlight-color: transparent; }
+        
+        /* Prevent iOS zoom on focus */
+        textarea, input { font-size: 16px !important; }
+
+        /* Animation */
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Code block scrolling */
+        pre { -webkit-overflow-scrolling: touch; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased pb-20 lg:pb-0">
+
+    <div id="loading-check">
+        <h2 style="font-size: 20px; font-weight: bold; color: #dc2626;">⚠️ 无法加载组件</h2>
+        <p style="margin-top: 10px; color: #57534e;">请检查网络连接，或者点击右上角选择<b>“在浏览器打开”</b> (Safari/Chrome)。<br>不要直接在微信/文件预览中打开。</p>
+    </div>
+    <script>
+        // Check if Tailwind loaded correctly
+        window.onload = function() {
+            if (typeof tailwind === 'undefined') {
+                document.getElementById('loading-check').style.display = 'block';
+            }
+        }
+    </script>
+
+    <div class="bg-stone-900 text-white p-4 flex justify-between items-center sticky top-0 z-50 shadow-md">
+        <div class="flex items-center gap-2">
+            <div class="w-2 h-6 bg-red-600 rounded-sm"></div>
+            <span class="font-bold text-lg tracking-tight">HongShan OS</span>
+        </div>
+        <div class="text-xs text-stone-400 border border-stone-700 px-2 py-1 rounded">Mobile v2.0</div>
+    </div>
+
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 flex justify-around items-center p-2 z-50 pb-safe">
+        <button class="nav-btn flex flex-col items-center p-2 text-stone-400 w-1/4" onclick="switchTab('dashboard', this)">
+            <span class="text-xl">📊</span>
+            <span class="text-[10px] mt-1">总览</span>
+        </button>
+        <button class="nav-btn flex flex-col items-center p-2 text-stone-400 w-1/4" onclick="switchTab('optimizer', this)">
+            <span class="text-xl">⚡</span>
+            <span class="text-[10px] mt-1">优化器</span>
+        </button>
+        <button class="nav-btn flex flex-col items-center p-2 text-stone-400 w-1/4" onclick="switchTab('warehouse', this)">
+            <span class="text-xl">🗂</span>
+            <span class="text-[10px] mt-1">仓库</span>
+        </button>
+        <button class="nav-btn flex flex-col items-center p-2 text-stone-400 w-1/4" onclick="switchTab('governance', this)">
+            <span class="text-xl">⚖️</span>
+            <span class="text-[10px] mt-1">管理</span>
+        </button>
+    </div>
+
+    <main class="p-4 overflow-y-auto min-h-screen">
+        
+        <section id="dashboard" class="content-section fade-in">
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-5 mb-6">
+                <h1 class="text-2xl font-bold text-stone-900 mb-2">VC Operating System</h1>
+                <p class="text-sm text-stone-500 mb-4">AI 赋能的全生命周期投资决策系统。</p>
+                <div class="grid grid-cols-2 gap-3">
+                     <div class="bg-stone-50 p-3 rounded border border-stone-100 text-center">
+                         <div class="text-red-600 font-bold text-lg">C-R-I-S-P</div>
+                         <div class="text-xs text-stone-500">Methodology</div>
+                     </div>
+                     <div class="bg-stone-50 p-3 rounded border border-stone-100 text-center">
+                         <div class="text-red-600 font-bold text-lg">HITL</div>
+                         <div class="text-xs text-stone-500">Human-in-Loop</div>
+                     </div>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-stone-900 mb-3 border-l-4 border-red-600 pl-3">Design Framework</h3>
+            <div class="space-y-3 pb-20">
+                <div onclick="showCrisp('C')" class="bg-white p-4 rounded-lg shadow-sm border border-stone-200 active:bg-stone-50 flex items-center justify-between">
+                    <div><span class="font-black text-stone-200 text-2xl mr-2">C</span> <span class="font-bold">Context</span></div>
+                    <span class="text-stone-400">➜</span>
+                </div>
+                <div onclick="showCrisp('R')" class="bg-white p-4 rounded-lg shadow-sm border border-stone-200 active:bg-stone-50 flex items-center justify-between">
+                    <div><span class="font-black text-stone-200 text-2xl mr-2">R</span> <span class="font-bold">Request</span></div>
+                    <span class="text-stone-400">➜</span>
+                </div>
+                <div onclick="showCrisp('I')" class="bg-white p-4 rounded-lg shadow-sm border border-stone-200 active:bg-stone-50 flex items-center justify-between">
+                    <div><span class="font-black text-stone-200 text-2xl mr-2">I</span> <span class="font-bold">Input</span></div>
+                    <span class="text-stone-400">➜</span>
+                </div>
+                
+                <div id="crisp-info" class="hidden mt-4 bg-stone-800 text-stone-100 p-4 rounded-lg text-sm">
+                    <p id="crisp-text">Click a card above.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="optimizer" class="content-section hidden fade-in">
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-4 mb-4">
+                <label class="block text-xs font-bold text-stone-500 uppercase mb-2">Input Idea / 输入想法</label>
+                <textarea id="mobile-input" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-3 text-stone-800 h-32 mb-3" placeholder="例如：帮我查查这个创始人的风险..."></textarea>
+                <div class="flex gap-2">
+                    <button onclick="fillExample()" class="flex-1 bg-stone-100 text-stone-600 py-3 rounded-lg text-sm font-medium active:bg-stone-200">Load Example</button>
+                    <button onclick="runMobileOptimizer()" class="flex-1 bg-stone-900 text-white py-3 rounded-lg text-sm font-bold shadow-lg active:bg-stone-700">Optimize ✨</button>
+                </div>
+            </div>
+
+            <div id="mobile-output-area" class="hidden">
+                <div class="bg-stone-900 rounded-xl p-4 shadow-lg border border-stone-700 relative">
+                    <div class="text-xs text-stone-400 mb-2 uppercase tracking-wide">Optimized Prompt</div>
+                    <div class="bg-black/30 rounded p-3 h-64 overflow-y-auto">
+                        <pre id="mobile-output" class="text-green-400 font-mono text-xs whitespace-pre-wrap">Generating...</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="h-20"></div>
+        </section>
+
+        <section id="warehouse" class="content-section hidden fade-in">
+            <div class="flex overflow-x-auto gap-2 pb-4 no-scrollbar">
+                <button onclick="renderMobilePrompts('all')" class="px-4 py-2 bg-stone-800 text-white rounded-full text-xs font-bold whitespace-nowrap shadow">All</button>
+                <button onclick="renderMobilePrompts('sourcing')" class="px-4 py-2 bg-white border border-stone-200 text-stone-600 rounded-full text-xs font-bold whitespace-nowrap">Sourcing</button>
+                <button onclick="renderMobilePrompts('dd')" class="px-4 py-2 bg-white border border-stone-200 text-stone-600 rounded-full text-xs font-bold whitespace-nowrap">DD</button>
+                <button onclick="renderMobilePrompts('ic')" class="px-4 py-2 bg-white border border-stone-200 text-stone-600 rounded-full text-xs font-bold whitespace-nowrap">IC</button>
+            </div>
+
+            <div id="mobile-prompt-list" class="space-y-4 pb-20">
+                </div>
+        </section>
+
+        <section id="governance" class="content-section hidden fade-in">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200 mb-4">
+                <h3 class="font-bold text-stone-800 mb-2 text-sm">Risk Detection Rate</h3>
+                <div class="chart-container">
+                    <canvas id="mobileChart1"></canvas>
+                </div>
+            </div>
+            
+            <div class="bg-stone-100 p-4 rounded-xl border border-stone-200">
+                <h3 class="font-bold text-stone-900 mb-2 text-sm">Governance Logic</h3>
+                <ul class="text-xs text-stone-600 space-y-2">
+                    <li class="flex items-center gap-2">✅ <b>Sandbox:</b> Tested on failed cases.</li>
+                    <li class="flex items-center gap-2">✅ <b>Versioning:</b> v1.0 -> v2.0 tracking.</li>
+                </ul>
+            </div>
+            <div class="h-20"></div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Mobile Logic ---
+
+        // 1. Navigation
+        function switchTab(id, btn) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            
+            // Update buttons
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('text-red-600'); 
+                b.classList.add('text-stone-400');
+            });
+            btn.classList.remove('text-stone-400');
+            btn.classList.add('text-red-600');
+
+            // Render charts if opening governance
+            if(id === 'governance') renderMobileChart();
+            if(id === 'warehouse') renderMobilePrompts('all');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+             // Set first tab active
+             document.querySelector('.nav-btn').click();
+        });
+
+        // 2. CRISP Interaction
+        const crispInfo = {
+            'C': "Context (角色): 设定身份，如'红杉20年经验合伙人'。",
+            'R': "Request (任务): 明确指令，如'进行红旗风险排查'。",
+            'I': "Input (输入): 指定数据源，如'根据附件BP'。",
+        };
+        function showCrisp(key) {
+            const box = document.getElementById('crisp-info');
+            const txt = document.getElementById('crisp-text');
+            box.classList.remove('hidden');
+            txt.textContent = crispInfo[key] || "Click a card.";
+        }
+
+        // 3. Optimizer Logic
+        function fillExample() {
+            document.getElementById('mobile-input').value = "帮我查查这个创始人的风险，或者写个投决会报告";
+        }
+
+        function runMobileOptimizer() {
+            const val = document.getElementById('mobile-input').value;
+            if(!val) return alert("Please input text");
+            
+            const outputArea = document.getElementById('mobile-output-area');
+            const outputPre = document.getElementById('mobile-output');
+            
+            outputArea.classList.remove('hidden');
+            outputPre.textContent = "Analyzing intent...\nRefining structure...";
+            
+            setTimeout(() => {
+                // Determine content based on keywords
+                let result = "";
+                if(val.includes('风险') || val.includes('risk')) {
+                    result = `[Intent]: Due Diligence (Risk)\n[Role]: Forensic Accountant\n\n[Prompt]:\nAct as a Forensic Accountant.\nInput: Founder background report.\nTask: Identify "Red Flags".\n1. Integrity Check\n2. Hidden Debts\n3. Legal Disputes\nConstraint: Be skeptical.`;
+                } else {
+                    result = `[Intent]: IC Memo Generation\n[Role]: Senior Analyst\n\n[Prompt]:\nAct as a Senior Investment Analyst at HongShan.\nInput: Pitch Deck.\nTask: Write a 1-page Memo.\n1. The Hook (Why Now)\n2. Secret Sauce (Moat)\n3. 3 Key Risks\nDecision: Pass or Meet?`;
+                }
+                outputPre.textContent = result;
+            }, 1500);
+        }
+
+        // 4. Warehouse Logic
+        const mobilePrompts = [
+            { id: 'SRC', type: 'sourcing', title: 'One-Page Memo', desc: '快速生成一页纸报告' },
+            { id: 'DD', type: 'dd', title: 'Risk Check', desc: '红旗风险排查指令' },
+            { id: 'IC', type: 'ic', title: 'Pre-Mortem', desc: '事前验尸分析' },
+            { id: 'POST', type: 'ic', title: 'Exit Analysis', desc: '退出路径模拟' },
+        ];
+
+        function renderMobilePrompts(filter) {
+            const container = document.getElementById('mobile-prompt-list');
+            container.innerHTML = '';
+            
+            const list = filter === 'all' ? mobilePrompts : mobilePrompts.filter(p => p.type === filter);
+            
+            list.forEach(p => {
+                container.innerHTML += `
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-stone-900">${p.title}</span>
+                        <span class="text-xs bg-stone-100 px-2 py-1 rounded text-stone-500">${p.id}</span>
+                    </div>
+                    <p class="text-xs text-stone-500 mb-3">${p.desc}</p>
+                    <button class="w-full py-2 bg-stone-900 text-white text-xs rounded font-medium">Copy Prompt</button>
+                </div>`;
+            });
+        }
+
+        // 5. Chart Logic
+        let chartInstance = null;
+        function renderMobileChart() {
+            if(chartInstance) return; // prevent re-render
+            const ctx = document.getElementById('mobileChart1').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['v1', 'v1.5', 'v2', 'v2.5'],
+                    datasets: [{
+                        label: 'Accuracy',
+                        data: [50, 65, 80, 92],
+                        borderColor: '#dc2626',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
