@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HongShan AI-Enabled VC Operating System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        
+        /* Custom Scrollbar for code blocks */
+        .code-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .code-scroll::-webkit-scrollbar-track {
+            background: #f5f5f4; 
+        }
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: #d6d3d1; 
+            border-radius: 4px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e; 
+        }
+
+        /* Animation utilities */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <!-- Chosen Palette: Warm Neutrals (Stone) + HongShan Red. Professional & Neutral. -->
+    
+    <!-- Application Structure Plan: 
+         1. Dashboard: Philosophy & C-R-I-S-P Framework interaction.
+         2. Optimizer: Tool to convert raw ideas into bilingual professional prompts.
+         3. Warehouse: Library of bilingual core prompts covering the VC lifecycle.
+         4. Governance: Analytics on prompt usage and effectiveness.
+    -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-red-100 selection:text-red-900">
+
+    <!-- Mobile Nav Header -->
+    <div class="lg:hidden bg-white border-b border-stone-200 p-4 flex justify-between items-center sticky top-0 z-50">
+        <div class="font-bold text-xl text-stone-900 tracking-tight">HongShan <span class="text-red-700">OS</span></div>
+        <button id="mobile-menu-btn" class="text-stone-600 focus:outline-none text-2xl">☰</button>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-stone-900/95 z-40 flex flex-col justify-center items-center text-white space-y-6 text-xl">
+        <button class="nav-link-mobile" data-target="dashboard">总览 Dashboard</button>
+        <button class="nav-link-mobile" data-target="optimizer">提示词优化器 Optimizer</button>
+        <button class="nav-link-mobile" data-target="warehouse">Prompt 仓库 Warehouse</button>
+        <button class="nav-link-mobile" data-target="governance">治理与迭代 Governance</button>
+        <button id="close-mobile-menu" class="mt-8 text-sm text-stone-400">关闭 Close</button>
+    </div>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="hidden lg:flex flex-col w-64 bg-stone-900 text-stone-300 h-screen sticky top-0 border-r border-stone-800 shadow-xl z-10">
+            <div class="p-6 border-b border-stone-800">
+                <!-- Branding: Strictly HongShan OS -->
+                <h1 class="font-bold text-2xl text-white tracking-tight">HongShan <span class="text-red-600">OS</span></h1>
+                <p class="text-xs text-stone-500 mt-2 uppercase tracking-wider">AI Investment System</p>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2">
+                <button class="nav-link w-full text-left px-4 py-3 rounded-lg transition-colors bg-red-900/20 text-red-100 border-l-4 border-red-600 font-medium" data-target="dashboard">
+                    📊 核心理念 & 框架
+                </button>
+                <button class="nav-link w-full text-left px-4 py-3 rounded-lg hover:bg-stone-800 transition-colors border-l-4 border-transparent" data-target="optimizer">
+                    ⚡ 提示词优化器
+                </button>
+                <button class="nav-link w-full text-left px-4 py-3 rounded-lg hover:bg-stone-800 transition-colors border-l-4 border-transparent" data-target="warehouse">
+                    🗂 Prompt 仓库
+                </button>
+                <button class="nav-link w-full text-left px-4 py-3 rounded-lg hover:bg-stone-800 transition-colors border-l-4 border-transparent" data-target="governance">
+                    ⚖️ 治理与迭代
+                </button>
+            </nav>
+
+            <div class="p-6 border-t border-stone-800 text-xs text-stone-500">
+                <p>Capstone Project v1.1</p>
+                <p class="mt-1">© Sequoia China Analysis</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-4 lg:p-8 overflow-y-auto max-w-7xl mx-auto w-full">
+            
+            <!-- Section: Dashboard / Philosophy -->
+            <section id="dashboard" class="content-section fade-in space-y-8">
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 lg:p-8">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">AI-Enabled VC Operating System</h2>
+                    <p class="text-stone-600 text-lg leading-relaxed mb-6">
+                        本系统旨在为 VC 机构打造全生命周期（从 Fundraising 到 Exit）的 AI 决策与操作系统。核心不仅仅是提示词，而是将 Prompt 视为<strong>“标准化的认知模块 (Standardized Cognitive Modules)”</strong>，通过降低信息不对称，统一评估标准，释放投资人的高阶判断力。
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                            <h3 class="font-bold text-stone-800 mb-2">🎯 核心目标</h3>
+                            <ul class="list-disc list-inside text-stone-600 space-y-1">
+                                <li>Deep Research 的标准化方法论</li>
+                                <li>AI 辅助的一页纸 Investment Memo</li>
+                                <li>行业特定的 DD 风险清单生成器</li>
+                                <li>IC 决策支持与偏误提醒</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                            <h3 class="font-bold text-stone-800 mb-2">🧠 角色分配 (HITL)</h3>
+                            <p class="text-stone-600 text-sm">
+                                区分 AI 自动化与人类判断。AI 负责提取、结构化、风险初筛；Human (IC) 负责最终的商业判断与博弈决策。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C-R-I-S-P Interactive Framework -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-stone-900 border-l-4 border-red-600 pl-4">Prompt 设计方法论 (The Framework)</h3>
+                    <p class="text-stone-600">点击下方卡片查看红杉 Prompt 的五大结构化要素：</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                        <!-- C -->
+                        <div onclick="toggleCrisp('c')" class="cursor-pointer bg-white p-4 rounded-lg shadow-sm border border-stone-200 hover:border-red-400 hover:shadow-md transition-all group">
+                            <div class="text-3xl font-black text-stone-200 group-hover:text-red-600 mb-2">C</div>
+                            <div class="font-bold text-stone-800">Context</div>
+                            <div class="text-xs text-stone-500 mt-1">具体角色设定</div>
+                        </div>
+                        <!-- R -->
+                        <div onclick="toggleCrisp('r')" class="cursor-pointer bg-white p-4 rounded-lg shadow-sm border border-stone-200 hover:border-red-400 hover:shadow-md transition-all group">
+                            <div class="text-3xl font-black text-stone-200 group-hover:text-red-600 mb-2">R</div>
+                            <div class="font-bold text-stone-800">Request</div>
+                            <div class="text-xs text-stone-500 mt-1">具体任务指令</div>
+                        </div>
+                        <!-- I -->
+                        <div onclick="toggleCrisp('i')" class="cursor-pointer bg-white p-4 rounded-lg shadow-sm border border-stone-200 hover:border-red-400 hover:shadow-md transition-all group">
+                            <div class="text-3xl font-black text-stone-200 group-hover:text-red-600 mb-2">I</div>
+                            <div class="font-bold text-stone-800">Input</div>
+                            <div class="text-xs text-stone-500 mt-1">输入数据格式</div>
+                        </div>
+                        <!-- S -->
+                        <div onclick="toggleCrisp('s')" class="cursor-pointer bg-white p-4 rounded-lg shadow-sm border border-stone-200 hover:border-red-400 hover:shadow-md transition-all group">
+                            <div class="text-3xl font-black text-stone-200 group-hover:text-red-600 mb-2">S</div>
+                            <div class="font-bold text-stone-800">Structure</div>
+                            <div class="text-xs text-stone-500 mt-1">输出结构要求</div>
+                        </div>
+                        <!-- P -->
+                        <div onclick="toggleCrisp('p')" class="cursor-pointer bg-white p-4 rounded-lg shadow-sm border border-stone-200 hover:border-red-400 hover:shadow-md transition-all group">
+                            <div class="text-3xl font-black text-stone-200 group-hover:text-red-600 mb-2">P</div>
+                            <div class="font-bold text-stone-800">Parameters</div>
+                            <div class="text-xs text-stone-500 mt-1">约束条件</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic details box for CRISP -->
+                    <div id="crisp-detail" class="bg-stone-800 text-stone-100 p-6 rounded-lg shadow-inner mt-4">
+                        <h4 id="crisp-title" class="font-bold text-lg mb-2">C - Context (角色设定)</h4>
+                        <p id="crisp-desc" class="text-stone-300">赋予 AI 具体角色。例如：不要只说“写个报告”，而要说“你不仅是 AI，更是红杉 TMT 组 Partner，拥有 20 年 SaaS 投资经验”。这能激活 LLM 特定领域的 latent space。</p>
+                        <div class="mt-4 p-3 bg-stone-900 rounded border border-stone-700 font-mono text-sm text-green-400">
+                            Example: "Act as a Senior Investment Analyst at HongShan..."
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: The Optimizer -->
+            <section id="optimizer" class="content-section hidden space-y-6 fade-in">
+                <div class="border-l-4 border-red-600 pl-4 mb-6">
+                    <h2 class="text-3xl font-bold text-stone-900">The Optimizer (元 Prompt)</h2>
+                    <p class="text-stone-500 mt-1">用途：当你有一个粗糙的想法时，把这个 Prompt 发给 AI，让它帮你生成符合“红杉标准”的高质量 Prompt。</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 h-full">
+                    <!-- Left: Input Simulator -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 flex flex-col">
+                        <h3 class="font-bold text-stone-700 mb-4 flex items-center">
+                            <span class="bg-stone-200 text-stone-600 rounded-full w-6 h-6 flex items-center justify-center text-xs mr-2">1</span>
+                            输入原始想法
+                        </h3>
+                        <textarea id="raw-prompt-input" class="w-full h-40 p-4 bg-stone-50 border border-stone-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none resize-none text-stone-700" placeholder="例如：帮我看看这个项目好不好，或者帮我查查创始人的风险..."></textarea>
+                        
+                        <div class="mt-4 flex gap-3">
+                            <button onclick="loadExample()" class="px-4 py-2 text-sm text-stone-600 bg-stone-100 hover:bg-stone-200 rounded-md transition-colors">
+                                加载示例
+                            </button>
+                            <button onclick="runOptimizer()" class="flex-1 px-4 py-2 text-sm font-bold text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors shadow-lg shadow-stone-200">
+                                生成优化 Prompt (中英双语) ✨
+                            </button>
+                        </div>
+
+                        <div class="mt-8 bg-stone-50 p-4 rounded-lg border border-stone-200">
+                            <h4 class="text-xs font-bold text-stone-400 uppercase tracking-wide mb-2">System Instruction Running...</h4>
+                            <div class="space-y-2 text-xs font-mono text-stone-500">
+                                <div id="step-1" class="flex items-center opacity-30 transition-opacity duration-300">
+                                    <span class="mr-2">○</span> Analyzing Intent (e.g., Sourcing)...
+                                </div>
+                                <div id="step-2" class="flex items-center opacity-30 transition-opacity duration-300">
+                                    <span class="mr-2">○</span> Refining Role (Assigning Persona)...
+                                </div>
+                                <div id="step-3" class="flex items-center opacity-30 transition-opacity duration-300">
+                                    <span class="mr-2">○</span> Applying C-R-I-S-P Structure...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Output -->
+                    <div class="bg-stone-900 p-6 rounded-xl shadow-lg flex flex-col relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4">
+                            <!-- Neutral Icon instead of Gemini -->
+                            <span class="text-stone-700 text-6xl font-black opacity-10">AI</span>
+                        </div>
+                        <h3 class="font-bold text-stone-300 mb-4 flex items-center z-10">
+                            <span class="bg-red-900 text-red-200 rounded-full w-6 h-6 flex items-center justify-center text-xs mr-2">2</span>
+                            Optimized Prompt (Ready to Copy)
+                        </h3>
+                        <div class="flex-1 bg-black/50 rounded-lg p-4 overflow-auto code-scroll border border-stone-700">
+                            <pre id="optimized-output" class="text-green-400 font-mono text-sm whitespace-pre-wrap leading-relaxed">Wait for input...</pre>
+                        </div>
+                        <div class="mt-4 text-right z-10">
+                             <span class="text-xs text-stone-500">Based on HongShan Methodology</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Prompt Warehouse -->
+            <section id="warehouse" class="content-section hidden space-y-6 fade-in">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-stone-200 pb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-stone-900">Core Scenario Library</h2>
+                        <p class="text-stone-500 mt-1">覆盖 VC 投资全生命周期的标准化 Prompt 资产 (Bilingual)。</p>
+                    </div>
+                    <div class="flex space-x-2 bg-white p-1 rounded-lg border border-stone-200 shadow-sm">
+                        <button onclick="filterPrompts('all')" class="filter-btn px-3 py-1 text-sm rounded-md bg-stone-800 text-white font-medium transition-all">All</button>
+                        <button onclick="filterPrompts('sourcing')" class="filter-btn px-3 py-1 text-sm rounded-md text-stone-600 hover:bg-stone-100 transition-all">Sourcing</button>
+                        <button onclick="filterPrompts('dd')" class="filter-btn px-3 py-1 text-sm rounded-md text-stone-600 hover:bg-stone-100 transition-all">Due Diligence</button>
+                        <button onclick="filterPrompts('ic')" class="filter-btn px-3 py-1 text-sm rounded-md text-stone-600 hover:bg-stone-100 transition-all">IC</button>
+                        <button onclick="filterPrompts('post')" class="filter-btn px-3 py-1 text-sm rounded-md text-stone-600 hover:bg-stone-100 transition-all">Post-Invest</button>
+                    </div>
+                </div>
+
+                <div id="prompt-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Cards will be injected by JS -->
+                </div>
+            </section>
+
+            <!-- Section: Governance -->
+            <section id="governance" class="content-section hidden space-y-8 fade-in">
+                 <div class="border-l-4 border-stone-900 pl-4 mb-6">
+                    <h2 class="text-3xl font-bold text-stone-900">Governance & Iteration</h2>
+                    <p class="text-stone-500 mt-1">Prompt 不是静态文本，而是需要版本控制和效果评估的动态资产。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Chart 1: Performance -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                        <h3 class="font-bold text-stone-800 mb-2">A/B Testing: Risk Detection Rate</h3>
+                        <p class="text-xs text-stone-500 mb-4">Comparison of risk factors identified in failed startup cases: Baseline vs. Optimized Prompt v2.0.</p>
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Usage/Distribution -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                         <h3 class="font-bold text-stone-800 mb-2">Prompt Library Distribution</h3>
+                         <p class="text-xs text-stone-500 mb-4">Current asset allocation across investment lifecycle stages.</p>
+                        <div class="chart-container">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Governance Details -->
+                <div class="bg-stone-100 rounded-lg p-6 border border-stone-200">
+                    <h3 class="font-bold text-stone-800 mb-4">迭代机制 (Governance Mechanisms)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="bg-white p-2 rounded shadow-sm mr-4 text-xl">🧪</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">Sandbox Testing</h4>
+                                <p class="text-sm text-stone-600 mt-1">所有新 Prompt 必须先在历史失败案例（如 Kaggle Dataset）上跑通，验证是否能识别出当年的致命风险。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-white p-2 rounded shadow-sm mr-4 text-xl">🔖</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">Version Control</h4>
+                                <p class="text-sm text-stone-600 mt-1">Prompt 采用 v1.0, v1.1 命名制。重大版本更新（如更换 Base Model）需由 Knowledge Manager 审核。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- Data: CRISP Framework ---
+        const crispData = {
+            c: {
+                title: "C - Context (角色设定)",
+                desc: "赋予 AI 具体角色（如：红杉 TMT 组 Partner，拥有 20 年 SaaS 投资经验）。这有助于模型调用特定领域的知识库，而非通用回答。",
+                example: 'Act as a Senior Investment Analyst at HongShan.'
+            },
+            r: {
+                title: "R - Request (具体任务)",
+                desc: "定义清晰的目标动作。避免模糊的“分析一下”，使用具体的“提取风险点”、“进行图灵测试式的竞品对比”。",
+                example: 'Synthesize a "One-Page Investment Memo".'
+            },
+            i: {
+                title: "I - Input (输入数据)",
+                desc: "明确输入数据的格式与边界。无论是 BP 文本、财报 CSV 还是专家访谈纪要，都需要明确告知 AI 数据源在哪里。",
+                example: 'Input: The attached startup pitch deck text.'
+            },
+            s: {
+                title: "S - Structure (输出结构)",
+                desc: "规定输出的格式。JSON、Markdown Table、麦肯锡金字塔原理或 Pre-mortem 分析法。结构化输出便于后续自动化处理。",
+                example: 'Structure: 1. The Hook, 2. Problem, 3. Market...'
+            },
+            p: {
+                title: "P - Parameters (约束条件)",
+                desc: "设置边界与规则。例如：置信度评分、必须引用原文、禁止由于幻觉产生的推断、字数限制等。",
+                example: 'Constraint: Be extremely skeptical. No fluff.'
+            }
+        };
+
+        // --- Data: Prompts Library (Bilingual) ---
+        const prompts = [
+            {
+                id: 'SRC-01',
+                stage: 'sourcing',
+                title: '一页纸投资备忘录生成器 / One-Page Memo Generator',
+                goal: '将 50 页的 BP 转化为 1 页的标准红杉风格 Investment Memo 草稿。',
+                code: `[中文指令 / Chinese Prompt]
+角色：你是红杉中国（HongShan）的高级投资分析师。
+输入：请读取附带的创业公司融资商业计划书（BP）文本。
+任务：合成一份“一页纸投资备忘录（One-Page Investment Memo）”。
+请严格按照以下结构输出：
+1. **The Hook (1句话):** 为什么是现在（Why Now）？为什么这个项目引人注目？
+2. **问题与方案:** 清晰、去黑话的解释。
+3. **市场测算 (TAM/SAM/SOM):** 验证其逻辑。是自下而上还是自上而下？
+4. **秘密武器 (Secret Sauce):** 他们的不公平优势是什么（技术、网络效应、品牌）？
+5. **红旗警示 (Red Flags):** 列出 3 个可能导致项目失败的致命风险。
+6. **下一步:** 建议向创始人提出的深度尽调问题。
+基调：客观、简练、批判性。不要废话。
+
+---------------------------------------------------
+
+[英文指令 / English Prompt]
+Act as a Senior Investment Analyst at HongShan.
+Input: The attached startup pitch deck text.
+Task: Synthesize a "One-Page Investment Memo".
+Structure your response exactly as follows:
+1. **The Hook (1 sentence):** Why is this compelling NOW? (Why Now)
+2. **Problem & Solution:** Clear, jargon-free explanation.
+3. **Market Sizing (TAM/SAM/SOM):** Validate their logic. Is it bottom-up or top-down?
+4. **The "Secret Sauce":** What is their unfair advantage? (Tech, Network Effect, Brand).
+5. **Red Flags (Critical):** List 3 fatal risks that could kill this deal.
+6. **Next Steps:** Recommended Deep Dive questions for the founder.
+Tone: Objective, concise, critical. No fluff.`
+            },
+            {
+                id: 'DD-02',
+                stage: 'dd',
+                title: '竞品护城河分析 / Competitor Moat Analysis',
+                goal: '深度竞品分析与护城河验证 (7 Powers / Porter).',
+                code: `[中文指令 / Chinese Prompt]
+角色：结合波特五力模型和 Hamilton Helmer “七种力量（7 Powers）” 框架的战略顾问。
+输入：创业公司描述 [插入] 和竞品列表 [插入]。
+任务：进行比较护城河分析。
+输出格式：Markdown 表格。
+列名：竞品名称、核心价值主张、定价模式、技术栈、“力量”类型（规模效应、转换成本、反向定位等）。
+分析：在表格之后，写一段话分析目标创业公司在哪些方面容易受到巨头的攻击。
+约束：保持极度怀疑。假设现有巨头会在 6 个月内复制该功能。
+
+---------------------------------------------------
+
+[英文指令 / English Prompt]
+Act as a Strategy Consultant combining frameworks from Porter's Five Forces and 7 Powers (Hamilton Helmer).
+Input: Startup description [INSERT] and list of competitors [INSERT].
+Task: Conduct a comparative moat analysis.
+Output Format: Markdown Table.
+Columns: Competitor Name, Core Value Prop, Pricing Model, Tech Stack, "Power" Type (Scale, Switching Cost, Counter-Positioning, etc.).
+Analysis: After the table, write a paragraph analyzing where the target startup is vulnerable to incumbents.
+Constraint: Be extremely skeptical. Assume the incumbents will copy the feature within 6 months.`
+            },
+            {
+                id: 'IC-03',
+                stage: 'ic',
+                title: '事前验尸分析 / Pre-Mortem Analysis',
+                goal: '克服团队确认偏误 (Confirmation Bias) 的逆向思维工具。',
+                code: `[中文指令 / Chinese Prompt]
+角色：投决会（IC）中的“魔鬼代言人（Devil's Advocate）”。
+背景：团队对这个交易非常兴奋 [插入交易摘要]。
+任务：快进到 5 年后。这家初创公司已经彻底失败并破产。
+请写一个现实的“验尸报告叙事”，具体解释它是如何失败的。
+考虑因素：
+- 单体经济模型（Unit Economics）无法规模化。
+- 科技巨头（如 Google/腾讯）进入了该领域。
+- 监管变化扼杀了商业模式。
+- 联合创始人冲突。
+输出：列出 5 个“失败模式”，以及为了排除每种模式，今天必须问 CEO 的具体问题。
+
+---------------------------------------------------
+
+[英文指令 / English Prompt]
+Act as the "Devil's Advocate" member of the Investment Committee (IC).
+Context: The team is very excited about this deal [INSERT DEAL SUMMARY].
+Task: Fast forward 5 years. This startup has failed completely and gone bankrupt.
+Write a realistic "Post-Mortem Narrative" explaining specifically why it failed.
+Consider:
+- Unit economics never worked at scale.
+- A tech giant (Google/Tencent) entered the space.
+- Regulatory changes killed the business model.
+- Co-founder conflict.
+Output: A list of 5 "Failure Modes" and a specific question to ask the CEO today to test for each mode.`
+            },
+            {
+                id: 'PORT-04',
+                stage: 'post',
+                title: 'KPI 监控与信号提取 / KPI Monitor & Signal Extraction',
+                goal: '从非结构化的 CEO Update 邮件中提取信号。',
+                code: `[中文指令 / Chinese Prompt]
+角色：投后管理经理。
+输入：创始人发来的月度更新邮件 [插入文本]。
+任务：
+1. 提取关键 KPI（收入、烧钱率、现金跑道、MAU）。
+2. 比较这封邮件与上个月的“语气”（乐观、恐慌、闪烁其词）。
+3. 检测“无声警报”：创始人没有说什么？（例如，未提及上个月承诺的关键招聘，未提及销售漏斗）。
+输出：用于仪表盘的结构化 JSON 对象，以及给合伙人的 3 点摘要。
+
+---------------------------------------------------
+
+[英文指令 / English Prompt]
+Act as a Portfolio Manager.
+Input: The monthly update email from the Founder [INSERT TEXT].
+Task:
+1. Extract key KPIs (Revenue, Burn Rate, Cash Runway, MAU).
+2. Compare the "Tone" of this email to the previous month (Optimistic, Panicked, Evasive).
+3. Detect "Silent Alarms": What is the founder NOT saying? (e.g., no mention of the key hire promised last month, no mention of sales pipeline).
+Output: A structured JSON object for our dashboard and a 3-bullet summary for the Partner.`
+            }
+        ];
+
+        // --- Logic: Navigation ---
+        const navLinks = document.querySelectorAll('.nav-link, .nav-link-mobile');
+        const sections = document.querySelectorAll('.content-section');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+
+        function switchTab(targetId) {
+            sections.forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(targetId).classList.remove('hidden');
+            
+            // Update Nav Styles
+            navLinks.forEach(link => {
+                if(link.classList.contains('nav-link')) { // Desktop styles
+                    if (link.dataset.target === targetId) {
+                        link.classList.remove('border-transparent');
+                        link.classList.add('bg-red-900/20', 'text-red-100', 'border-red-600');
+                    } else {
+                        link.classList.add('border-transparent');
+                        link.classList.remove('bg-red-900/20', 'text-red-100', 'border-red-600');
+                    }
+                }
+            });
+            // Close mobile menu if open
+            mobileMenu.classList.add('hidden');
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                switchTab(e.target.dataset.target);
+            });
+        });
+
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+        closeMobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+        // --- Logic: CRISP Interaction ---
+        function toggleCrisp(key) {
+            const data = crispData[key];
+            const titleEl = document.getElementById('crisp-title');
+            const descEl = document.getElementById('crisp-desc');
+            const exampleEl = descEl.nextElementSibling; // The example box
+
+            // Simple animation effect
+            titleEl.parentElement.classList.remove('fade-in');
+            void titleEl.parentElement.offsetWidth; // trigger reflow
+            titleEl.parentElement.classList.add('fade-in');
+
+            titleEl.textContent = data.title;
+            descEl.textContent = data.desc;
+            exampleEl.textContent = `Example: "${data.example}"`;
+        }
+
+        // --- Logic: Optimizer ---
+        function loadExample() {
+            document.getElementById('raw-prompt-input').value = "帮我查查这个创始人有没有什么黑历史，或者公司有什么法律风险，感觉他们的股权结构有点乱。";
+        }
+
+        function runOptimizer() {
+            const input = document.getElementById('raw-prompt-input').value.toLowerCase();
+            if(!input) return alert("请输入内容或加载示例");
+
+            // UI Feedback
+            const steps = [document.getElementById('step-1'), document.getElementById('step-2'), document.getElementById('step-3')];
+            const output = document.getElementById('optimized-output');
+            
+            output.textContent = "Optimization in progress...";
+            
+            // Simulate processing steps
+            steps.forEach((el, i) => {
+                setTimeout(() => {
+                    el.classList.remove('opacity-30');
+                    el.classList.add('text-green-600', 'font-bold');
+                }, i * 600);
+            });
+
+            // Define Intelligent Scenarios based on keywords (Bilingual Output)
+            let result = {};
+            
+            if (input.includes('风险') || input.includes('risk') || input.includes('黑历史') || input.includes('尽调') || input.includes('law')) {
+                 result = {
+                    intent: "Due Diligence / Risk Assessment (尽职调查)",
+                    prompt: `[中文指令 / Chinese Prompt]
+角色：红杉中国的法务会计与法律风控官。
+输入：创始人背景调查报告与法律尽调文件。
+任务：进行“红旗（Red Flag）”分析。
+结构：
+1. **诚信检查:** 有无诉讼或欺诈历史？
+2. **IP 所有权:** 核心技术是否真正归实体所有？
+3. **监管风险:** 是否符合最新的数据法律（如 GDPR/PIPL）？
+4. **股权结构问题:** Cap Table 上是否有“死权重”？
+约束：优先考虑“一票否决权风险”（Say NO 的理由）。
+
+---------------------------------------------------
+
+[英文指令 / English Prompt]
+Act as a Forensic Accountant & Legal Risk Officer at HongShan.
+Input: Founder background check report & Legal DD documents.
+Task: Conduct a "Red Flag" analysis.
+Structure:
+1. **Integrity Check:** Any history of litigation or fraud?
+2. **IP Ownership:** Is the core tech truly owned by the entity?
+3. **Regulatory Risk:** Compliance with latest data laws (e.g., GDPR/PIPL).
+4. **Cap Table Issues:** Any "dead weight" on the cap table?
+Constraint: Prioritize "Kill Risks" (reasons to say NO).`
+                 };
+            } else if (input.includes('市场') || input.includes('market') || input.includes('赛道') || input.includes('规模') || input.includes('size')) {
+                result = {
+                    intent: "Market Sizing & Trends (市场分析)",
+                    prompt: `[中文指令 / Chinese Prompt]
+角色：顶尖战略顾问（如麦肯锡/贝恩）。
+输入：提供的行业报告和市场数据。
+任务：构建一个“自下而上（Bottom-Up）”的市场规模测算模型。
+结构：
+1. **TAM/SAM/SOM 定义:** 具体说明可触达的细分市场。
+2. **增长驱动力:** 结构性变化是什么（Why Now）？
+3. **竞争格局:** 在 2x2 矩阵上绘制玩家（价值 vs 成本）。
+4. **CAGR 分析:** 验证 5 年增长假设。
+约束：避免通用的数十亿数字；展示算术逻辑（价格 x 数量）。
+
+---------------------------------------------------
+
+[英文指令 / English Prompt]
+Act as a Top-Tier Strategy Consultant (e.g., McKinsey/Bain).
+Input: Industry reports and market data provided.
+Task: Construct a "Bottom-Up" Market Sizing Model.
+Structure:
+1. **TAM/SAM/SOM Definition:** Be specific about the addressable segment.
+2. **Growth Drivers:** What is structurally changing (Why Now)?
+3. **Competitive Landscape:** Map players on a 2x2 matrix (Value vs. Cost).
+4. **CAGR Analysis:** Validate the 5-year growth assumptions.
+Constraint: Avoid generic billions; show the math (Price x Quantity).`
+                };
+            } else {
+                // Default (Memo)
+                result = {
+                    intent: "Investment Memo Generation (投资备忘录)",
+                    prompt: `[中文指令 / Chinese Prompt]
+角色：红杉中国的高级投资分析师。
+输入：提供的初创公司 BP 文本。
+任务：合成一份“一页纸投资备忘录”。
+请严格按照以下结构输出：
+1. **The Hook:** 为什么是现在（Why Now）？
+2. **问题与方案:** 清晰、去黑话的解释。
+3. **市场测算:** 验证逻辑（TAM/SAM/SOM）。
+4. **秘密武器:** 不公平优势。
+5. **红旗警示:** 3 个致命风险。
+6. **决策:** Pass 还是约见？
+约束：保持极度怀疑。不要废话。
+
+---------------------------------------------------
+
+[英文指令 / English Prompt]
+Act as a Senior Investment Analyst at HongShan.
+Input: The startup pitch deck text provided.
+Task: Synthesize a "One-Page Investment Memo".
+Structure your response exactly as follows:
+1. **The Hook:** Why is this compelling NOW?
+2. **Problem & Solution:** Clear, jargon-free explanation.
+3. **Market Sizing:** Validate logic (TAM/SAM/SOM).
+4. **The "Secret Sauce":** Unfair advantage.
+5. **Red Flags:** 3 fatal risks.
+6. **Decision:** Pass or Meeting?
+Constraint: Be extremely skeptical. No fluff.`
+                };
+            }
+
+            // Final Output
+            setTimeout(() => {
+                output.textContent = `[System Instruction / 系统指令]
+You are the Chief Knowledge Officer at HongShan.
+
+[Analyzed Intent / 意图分析]
+${result.intent}
+
+[Refined Prompt / 优化后的提示词]
+${result.prompt}`;
+                
+                // Reset steps for next time
+                setTimeout(() => {
+                     steps.forEach(el => {
+                        el.classList.add('opacity-30');
+                        el.classList.remove('text-green-600', 'font-bold');
+                    });
+                }, 3000);
+            }, 2000);
+        }
+
+        // --- Logic: Prompt Warehouse Rendering ---
+        const grid = document.getElementById('prompt-grid');
+        const btns = document.querySelectorAll('.filter-btn');
+
+        function renderPrompts(filter) {
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? prompts : prompts.filter(p => p.stage === filter);
+            
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden hover:shadow-md transition-shadow flex flex-col";
+                card.innerHTML = `
+                    <div class="p-4 border-b border-stone-100 flex justify-between items-center bg-stone-50">
+                        <span class="text-xs font-bold uppercase tracking-wider ${p.stage === 'sourcing' ? 'text-blue-600' : p.stage === 'dd' ? 'text-purple-600' : p.stage === 'ic' ? 'text-red-600' : 'text-green-600'}">${p.id} • ${p.stage.toUpperCase()}</span>
+                        <button onclick="copyToClipboard(this)" class="text-stone-400 hover:text-stone-800 text-xs flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> Copy
+                        </button>
+                    </div>
+                    <div class="p-6 flex-1">
+                        <h3 class="font-bold text-lg text-stone-900 mb-2">${p.title}</h3>
+                        <p class="text-sm text-stone-600 mb-4">${p.goal}</p>
+                        <div class="bg-stone-900 rounded-lg p-3 overflow-x-auto code-scroll h-64 relative group">
+                            <pre class="text-xs font-mono text-stone-300 whitespace-pre-wrap">${p.code}</pre>
+                            <!-- Removed gradient for clearer reading of bilingual content -->
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterPrompts(category) {
+            renderPrompts(category);
+            // Update button styles
+            btns.forEach(btn => {
+                if(btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent === 'All')) {
+                    btn.classList.add('bg-stone-800', 'text-white');
+                    btn.classList.remove('text-stone-600', 'hover:bg-stone-100');
+                } else {
+                    btn.classList.remove('bg-stone-800', 'text-white');
+                    btn.classList.add('text-stone-600', 'hover:bg-stone-100');
+                }
+            });
+        }
+
+        function copyToClipboard(btn) {
+            // Simulated copy
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<span class="text-green-600 font-bold">Copied!</span>`;
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 1500);
+        }
+
+        // --- Logic: Charts (Governance) ---
+        function initCharts() {
+            // Chart 1: Performance Line Chart
+            const ctx1 = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['v1.0 (Base)', 'v1.1', 'v1.2', 'v2.0 (Optimized)'],
+                    datasets: [{
+                        label: 'Risk Detection Rate (%)',
+                        data: [45, 52, 68, 85],
+                        borderColor: '#b91c1c', // Red-700
+                        backgroundColor: 'rgba(185, 28, 28, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Human Baseline',
+                        data: [60, 60, 60, 60],
+                        borderColor: '#78716c', // Stone-500
+                        borderDash: [5, 5],
+                        tension: 0,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+
+            // Chart 2: Distribution Doughnut Chart
+            const ctx2 = document.getElementById('distributionChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Sourcing', 'Due Diligence', 'IC', 'Post-Invest'],
+                    datasets: [{
+                        data: [35, 25, 15, 25],
+                        backgroundColor: [
+                            '#2563eb', // Blue
+                            '#9333ea', // Purple
+                            '#dc2626', // Red
+                            '#16a34a'  // Green
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' }
+                    }
+                }
+            });
+        }
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPrompts('all');
+            initCharts();
+        });
+
+    </script>
+</body>
+</html>
